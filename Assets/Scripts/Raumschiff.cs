@@ -4,10 +4,9 @@ public abstract class Raumschiff : MonoBehaviour
 {
     public int hull;
     public int shield;
-
-    public float YPos;
-
-    public void Movement(){
-        
-    }
+    
+    protected virtual void Movement(){ }
+    protected virtual void Shoot(){}
+    protected virtual void DemageToShip(){}
+   
 }
