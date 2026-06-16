@@ -34,13 +34,15 @@ public class RaumschiffEnemy: Raumschiff
             }
         }*/
 
- 
-
-    protected override void Movement(){
-        
-
-
+    private void Start(){
+         _rigidbody = GetComponent<Rigidbody>();
+         _raumschiffAwarness = GetComponent<RaumschiffAwarness>();
+         _targetDirection = transform.position;
     }
+
+   /* protected override void Movement(){
+        
+    }*/
 
     private void FixedUpdate(){
         UpdateTargetDirection();
@@ -64,30 +66,25 @@ public class RaumschiffEnemy: Raumschiff
        
         //float targetAngle = Mathf.Atan2(_targetDirection.y, _targetDirection.x) * Mathf.Rad2Deg;
 
-        Quaternion targetRotation = Quaternion.LookRotation(_targetDirection, transform.right);
+        Quaternion targetRotation = Quaternion.LookRotation(_targetDirection, transform.up);
         Quaternion rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, _rotationSpeed);
 
         _rigidbody.MoveRotation(rotation);
     }
 
     private void SetVelocity(){
-        
-            _rigidbody.linearVelocity = transform.right * _speed;
-        
+        _rigidbody.linearVelocity = transform.forward * _speed;
+
     }
 
-    private void Start(){
-        _rigidbody = GetComponent<Rigidbody>();
-        _raumschiffAwarness = GetComponent<RaumschiffAwarness>();
-        _targetDirection = transform.position;
-    }
+    
 
     private void RandomDirection(){
         _changeDirectionCoolDown -= Time.deltaTime;
 
         if (_changeDirectionCoolDown <= 0){
             float angleChange = Random.Range(-90f, 90f);
-            Quaternion rotation = Quaternion.AngleAxis(angleChange, transform.forward);
+            Quaternion rotation = Quaternion.AngleAxis(angleChange, transform.right);
             //_rigidbody.rotation = rotation;
             _targetDirection = rotation * _targetDirection;
 
