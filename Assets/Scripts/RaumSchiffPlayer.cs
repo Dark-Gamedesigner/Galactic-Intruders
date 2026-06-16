@@ -3,10 +3,17 @@ using UnityEngine.InputSystem;
 
 public class RaumSchiffPlayer : Raumschiff
 {
-    [SerializeField]
-    private float Speed = 20f;
+    public Lasers lasers;
+    [SerializeField] private float Speed;
     private void Update(){
         Movement();
+        
+        if (Mouse.current.leftButton.wasPressedThisFrame){
+            Shoot();
+        }
+        else if (Mouse.current.rightButton.wasPressedThisFrame){
+            Shoot();
+        }
     }
 
     protected override void Movement(){
@@ -21,7 +28,11 @@ public class RaumSchiffPlayer : Raumschiff
     }
         // TODO Schuss
         // TODO Schuss streuung
-    protected void Shoot(RaumschiffEnemyType target){
-       //var laser = Instantiate()
+    protected override void Shoot(){
+        var newLaser = Instantiate(lasers.Laser, transform.position, Quaternion.identity);
+        var LaserPos = newLaser.transform.position;
+        LaserPos.y = newLaser.transform.position.y;
+        newLaser.transform.position = LaserPos;
+        
     }
 }

@@ -1,0 +1,8 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "Lasers", menuName = "Scriptable Objects/Lasers")]
+public class Lasers : ScriptableObject
+{
+    public GameObject Laser = null;
+    public GameObject DoubleLaser = null;
+}
