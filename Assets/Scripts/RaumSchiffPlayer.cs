@@ -1,19 +1,49 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class RaumSchiffPlayer : Raumschiff
 {
-    public Lasers lasers;
+    //public Lasers lasers;
     [SerializeField] private float Speed;
+    [SerializeField] private float smoothness;
+    [Header("Camera Bounds")]
+    [SerializeField] private Transform cameraController;
+    [SerializeField] private float minX = -8f;
+    [SerializeField] private float maxX = 8f;
+    [SerializeField] private float minY = -8f;
+    [SerializeField] private float maxY = 8f;
+    
+    public List<Lasers> Weapon;
+
+    [SerializeField] private GameObject model;
+    
+    
+    [SerializeField] private Transform LaserSpawner;
+
+    private Vector3 currentVelocity;
+    private Vector3 currentPos;
+    
+    //public bool hit = false;
+    //public LayerMask Player;
+    //private float _shoot;
+    
     private void Update(){
+        //_shoot -= Time.deltaTime;
         Movement();
-        
+        //currentPos = Movement();
         if (Mouse.current.leftButton.wasPressedThisFrame){
             Shoot();
+            
         }
         else if (Mouse.current.rightButton.wasPressedThisFrame){
             Shoot();
         }
+
+        
+
+        //transform.position = Vector3.SmoothDamp(transform.position, currentPos, ref currentVelocity, smoothness);
     }
 
     protected override void Movement(){
@@ -24,15 +54,46 @@ public class RaumSchiffPlayer : Raumschiff
         Vector3 SollPos = MausStrahl.GetPoint(Distanz);
         
         float stepThisFrame = (Speed * Time.deltaTime);
+        var minPlayerPosX = cameraController.position.x + minX;
+        var maxPlayerPosX = cameraController.position.x + maxX;
+        var minPlayerPosY = cameraController.position.y + minY;
+        var maxPlayerPosY = cameraController.position.y + minY;
+
+        currentPos.x = Mathf.Clamp(currentPos.x, minPlayerPosX, maxPlayerPosX);
+        currentPos.y = Mathf.Clamp(currentPos.y, minPlayerPosY, maxPlayerPosY);
         transform.position = Vector3.MoveTowards(transform.position, SollPos, stepThisFrame);
     }
         // TODO Schuss
         // TODO Schuss streuung
     protected override void Shoot(){
-        var newLaser = Instantiate(lasers.Laser, transform.position, Quaternion.identity);
-        var LaserPos = newLaser.transform.position;
-        LaserPos.y = newLaser.transform.position.y;
-        newLaser.transform.position = LaserPos;
-        
+
+        if (Mouse.current.leftButton.wasPressedThisFrame){
+            GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, Quaternion.identity);
+            Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());
+            //Destroy(laser);
+            
+            /*var LaserPos = newLaser.transform.position;
+            LaserPos.y = newLaser.transform.position.y;
+            newLaser.transform.position = LaserPos;
+            _shoot = 1 / Mathf.Max(-0.01f, 0.01f);
+
+            if (Time.deltaTime < 1){
+
+            }*/
+        }
+        else if (Mouse.current.rightButton.wasPressedThisFrame){
+            GameObject doubleLaser = Instantiate(Weapon[1].DoubleLaser, LaserSpawner.position, Quaternion.identity);
+            Physics.IgnoreCollision(doubleLaser.GetComponent<Collider>(),GetComponent<Collider>());
+            // Destroy(doubleLaser);
+            
+            
+            /*var DoubleLaserPos = newDoubleLaser.transform.position;
+            DoubleLaserPos.y = newDoubleLaser.transform.position.y;
+            newDoubleLaser.transform.position = DoubleLaserPos;*/
+        }
+    }
+    
+    void DeleteLaser(){
+        Destroy(gameObject);
     }
 }

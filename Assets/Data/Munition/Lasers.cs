@@ -5,4 +5,5 @@ public class Lasers : ScriptableObject
 {
     public GameObject Laser = null;
     public GameObject DoubleLaser = null;
+    public GameObject Torpedo = null;
 }

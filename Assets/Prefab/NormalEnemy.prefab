@@ -128,8 +128,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa10443290e4a7749a3935575abc0ee5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaumschiffEnemy
-  hull: 0
-  shield: 0
+  hull: 50
+  shield: 100
   _speed: 1
   _rotationSpeed: 100
   stats: {fileID: 0}
