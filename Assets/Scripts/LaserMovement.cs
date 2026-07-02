@@ -11,7 +11,7 @@ public class LaserMovement : MonoBehaviour
     
     public GameObject weapon;
 
-    public int currentDemage;
+    //public int currentDemage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start(){

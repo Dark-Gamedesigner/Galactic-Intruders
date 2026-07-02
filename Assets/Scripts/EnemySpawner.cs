@@ -8,6 +8,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float minSpawnTime;
     [SerializeField] private float maxSpawnTime;
     private float _nextSpawnTime;
+    private int spawnNumber;
     private float _bossSpawntime = 300;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,7 +20,7 @@ public class EnemySpawner : MonoBehaviour
     void Update(){
         _nextSpawnTime -= Time.deltaTime;
         _bossSpawntime -= Time.time;
-        if (_nextSpawnTime <= 0){
+        if (_nextSpawnTime <= 0 && spawnNumber <= 5){
             Instantiate(_enemy, transform.position, Quaternion.identity);
             SetNextSpawnTime();
         }

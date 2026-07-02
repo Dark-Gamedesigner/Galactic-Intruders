@@ -30,7 +30,7 @@ public abstract class Raumschiff : MonoBehaviour
 
         shield = wouldBeShield;
         hull = wouldBeHull; 
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision other){
