@@ -1,0 +1,41 @@
+using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    [SerializeField] private GameObject _enemy;
+    [SerializeField] private GameObject _bossEnemy;
+
+    [SerializeField] private float minSpawnTime;
+    [SerializeField] private float maxSpawnTime;
+    private float _nextSpawnTime;
+    private float _bossSpawntime = 300;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        SetNextSpawnTime();
+    }
+
+    // Update is called once per frame
+    void Update(){
+        _nextSpawnTime -= Time.deltaTime;
+        _bossSpawntime -= Time.time;
+        if (_nextSpawnTime <= 0){
+            Instantiate(_enemy, transform.position, Quaternion.identity);
+            SetNextSpawnTime();
+        }
+
+        /*if (_bossSpawntime <= 0){
+            Instantiate(_bossEnemy, transform.position, Quaternion.identity);
+        }*/
+    }
+
+    private void SetNextSpawnTime(){
+        _nextSpawnTime = Random.Range(minSpawnTime, maxSpawnTime);
+    }
+    
+    // TODO Zeitstempel wann spiel gestartet ist
+    
+    /*private void BossSpawnTime(){
+        _bossSpawntime 
+    }*/
+}

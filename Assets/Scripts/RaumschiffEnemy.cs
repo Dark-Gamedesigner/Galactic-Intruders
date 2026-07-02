@@ -13,7 +13,7 @@ public class RaumschiffEnemy: Raumschiff
     private float _rotationSpeed;
 
     private RaumschiffAwarness _raumschiffAwarness;
-    public RaumschiffEnemyTypes stats;
+    //public RaumschiffEnemyTypes stats;
 
     [SerializeField] 
     private float _coolDown;
@@ -46,18 +46,20 @@ public class RaumschiffEnemy: Raumschiff
         
     }*/
 
-    private void FixedUpdate(){
-        UpdateTargetDirection();
-        RotateTowardsTarget();
-        SetVelocity();
+   private void FixedUpdate(){
+       UpdateTargetDirection();
+       RotateTowardsTarget();
+       SetVelocity();
+       
     }
+   
+       private void UpdateTargetDirection(){
+           RandomDirection();
+           HandlePlayerTargeting();
+       }
+   
 
-    private void UpdateTargetDirection(){
-        RandomDirection();
-        HandlePlayerTargeting();
-    }
-
-    private void HandlePlayerTargeting(){
+   private void HandlePlayerTargeting(){
         if (_raumschiffAwarness.AwareOfThePlayer){
             _targetDirection = _raumschiffAwarness.DirectionToPlayer;
         }

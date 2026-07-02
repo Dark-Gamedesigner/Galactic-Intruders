@@ -130,11 +130,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RaumschiffEnemy
   hull: 50
   shield: 100
+  attack: 0
   _speed: 1
   _rotationSpeed: 100
-  stats: {fileID: 0}
   _coolDown: 0
   _changeDirectionCoolDown: 0
+  Enemy:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &-8654506048950036307
 MonoBehaviour:
   m_ObjectHideFlags: 0

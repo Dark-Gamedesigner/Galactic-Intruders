@@ -57,7 +57,7 @@ public class RaumSchiffPlayer : Raumschiff
         var minPlayerPosX = cameraController.position.x + minX;
         var maxPlayerPosX = cameraController.position.x + maxX;
         var minPlayerPosY = cameraController.position.y + minY;
-        var maxPlayerPosY = cameraController.position.y + minY;
+        var maxPlayerPosY = cameraController.position.y + maxY;
 
         currentPos.x = Mathf.Clamp(currentPos.x, minPlayerPosX, maxPlayerPosX);
         currentPos.y = Mathf.Clamp(currentPos.y, minPlayerPosY, maxPlayerPosY);

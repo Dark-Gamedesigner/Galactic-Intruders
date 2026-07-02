@@ -26,7 +26,7 @@ public class ParallaxController : MonoBehaviour
     void Update()
     {
         for (int i = 0; i < backgrounds.Length; i++){
-            var parallax = (previousCamPos.y - cam.position.y) * (i * multiplier);
+            var parallax = (previousCamPos.y + cam.position.y) * (i * multiplier);
             var targetY = backgrounds[i].position.y + parallax;
             var targetPos = new Vector3(backgrounds[i].position.x, targetY, backgrounds[i].position.z);
             backgrounds[i].position = Vector3.Lerp(backgrounds[i].position, targetPos, smoothing * Time.deltaTime);
