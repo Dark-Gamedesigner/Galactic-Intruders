@@ -18,29 +18,21 @@ public abstract class Raumschiff : MonoBehaviour
 
     protected virtual void DemageToShip(){
         //incomingDemage = null;
-        
-        int wouldBeShield = shield - attack;
-        if (wouldBeShield <= 0){
-            wouldBeShield = 0;
+        if (shield == 0){
+            hull -= attack;
         }
-        int wouldBeHull = hull - attack; 
-        if (wouldBeHull <= 0){
-            wouldBeHull = 0;
+        else{
+            shield -= attack;
+            if (shield <= 0) shield = 0;
         }
-
-        shield = wouldBeShield;
-        hull = wouldBeHull; 
+        Debug.Log(shield);
         //Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision other){
-        if (other.gameObject.layer == LayerMask.NameToLayer("Player")){
-            var enemyComponent = other.collider.GetComponent<RaumSchiffPlayer>();
-            enemyComponent?.DemageToShip();
-        }
-        else {
-            var playerComponent = other.collider.GetComponent<RaumschiffEnemy>();
-            playerComponent?.DemageToShip();
+        if (other.gameObject.layer != gameObject.layer){
+            
+            DemageToShip();
         }
     }
 }

@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Lasers
   m_EditorClassIdentifier: Assembly-CSharp::Lasers
   Laser: {fileID: 5365567129471980797, guid: 650a8d6a81e22b24f97edffd80e7aebe, type: 3}
-  DoubleLaser: {fileID: 0}
+  DoubleLaser: {fileID: 8259053445866272642, guid: 66381262f1d15454eba5039e36a9d075, type: 3}
+  Torpedo: {fileID: 0}

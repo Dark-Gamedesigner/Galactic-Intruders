@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -7,24 +8,24 @@ public class RaumschiffEnemy: Raumschiff
 {
     private float normalEnemy;
     
-    [SerializeField]
-    private float _speed;
-    [SerializeField]
-    private float _rotationSpeed;
-
-    private RaumschiffAwarness _raumschiffAwarness;
-    //public RaumschiffEnemyTypes stats;
-
-    [SerializeField] 
-    private float _coolDown;
-    [SerializeField]
-    private float _changeDirectionCoolDown;
-
+    [SerializeField] private float _speed;
+    [SerializeField] private float _rotationSpeed;
+    [SerializeField] private float _coolDown;
+    [SerializeField] private float _changeDirectionCoolDown;
+    [SerializeField] private float arrivalDistance;
+    
+    [SerializeField] private int _currentWaypointCount;
+    
     private Vector3 _targetDirection;
-
+    
+    private RaumschiffAwarness _raumschiffAwarness;
+    
     private Rigidbody _rigidbody;
 
     public LayerMask Enemy;
+
+    //[SerializeField] private List<Transform> waypoints;
+    [SerializeField] private List<Transform> wayPoints;
 
     /*private RaumSchiffPlayer Target(){
         var collidersInRange = Physics.OverlapBox(transform.position,  , LayerMask.GetMask("RaumschiffPlayer"));
@@ -37,14 +38,34 @@ public class RaumschiffEnemy: Raumschiff
         }*/
 
     private void Start(){
-         _rigidbody = GetComponent<Rigidbody>();
+        if (wayPoints.Count <= 0){
+            wayPoints = FindAnyObjectByType<EnemySpawner>().EnemyWayPoints;
+            SetRandomWayPoint();
+        }
+        Debug.Log(wayPoints);
+
+        /* _rigidbody = GetComponent<Rigidbody>();
          _raumschiffAwarness = GetComponent<RaumschiffAwarness>();
-         _targetDirection = transform.position;
+         _targetDirection = transform.position;*/
     }
 
-   /* protected override void Movement(){
+    private void FixedUpdate(){
+        Vector3 targetPos = wayPoints[_currentWaypointCount].position;
+
+        transform.position = Vector3.MoveTowards(transform.position, targetPos, _speed * Time.deltaTime);
+
+        if (Vector3.Distance(transform.position, targetPos) <= arrivalDistance){
+            SetRandomWayPoint();
+        }
+    }
+
+    private void SetRandomWayPoint(){
+        _currentWaypointCount = Random.Range(0, wayPoints.Count);
+    }
+
+    /* protected override void Movement(){
         
-    }*/
+    }
 
    private void FixedUpdate(){
        UpdateTargetDirection();
@@ -91,5 +112,5 @@ public class RaumschiffEnemy: Raumschiff
 
             _changeDirectionCoolDown = Random.Range(1f, 5f);
         }
-    }
+    }*/
 }
