@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d7d63db6bf7fbf845a9bb5cb912772d5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 2019d78ad3d1c5c4a8d309a857ca449f, type: 3}
     - target: {fileID: 919132149155446097, guid: d7d63db6bf7fbf845a9bb5cb912772d5, type: 3}
       propertyPath: m_Name
       value: Dublelaser
@@ -136,7 +140,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserMovement
   force: 30
-  hit: 0
   _rigidbody: {fileID: -6371668965789319512}
-  weapon: {fileID: 8259053445866272642}
-  currentDemage: 30

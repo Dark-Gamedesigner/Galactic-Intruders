@@ -45,31 +45,32 @@ public class RaumSchiffPlayer : Raumschiff
 
         //transform.position = Vector3.SmoothDamp(transform.position, currentPos, ref currentVelocity, smoothness);
     }
-
+    
+    // Bewegung aus der Parent Klasse überschrieben
     protected override void Movement(){
         
-        var MousePos = Mouse.current.position.value;
-        Ray MausStrahl = Camera.main.ScreenPointToRay(MousePos);
-        Spielfeld.Raycast(MausStrahl, out float Distanz);
-        Vector3 SollPos = MausStrahl.GetPoint(Distanz);
         
-        float stepThisFrame = (Speed * Time.deltaTime);
-        var minPlayerPosX = cameraController.position.x + minX;
+        var MousePos = Mouse.current.position.value;                                                    // Position gerade jetzt wird gespeichert 
+        Ray MausStrahl = Camera.main.ScreenPointToRay(MousePos);                                            // Kamera richtet sich auf einen Point 
+        Spielfeld.Raycast(MausStrahl, out float Distanz);                                                      // errechnet die Distanz auf dem Spielfeld
+        Vector3 SollPos = MausStrahl.GetPoint(Distanz);                                                        // Der Mausstrahl visiert den Punkt an
+        
+        float stepThisFrame = (Speed * Time.deltaTime);                                                        // Schritt pro Frame in einer bestimmten Zeit 
+       /* var minPlayerPosX = cameraController.position.x + minX;
         var maxPlayerPosX = cameraController.position.x + maxX;
         var minPlayerPosY = cameraController.position.y + minY;
         var maxPlayerPosY = cameraController.position.y + maxY;
 
         currentPos.x = Mathf.Clamp(currentPos.x, minPlayerPosX, maxPlayerPosX);
-        currentPos.y = Mathf.Clamp(currentPos.y, minPlayerPosY, maxPlayerPosY);
-        transform.position = Vector3.MoveTowards(transform.position, SollPos, stepThisFrame);
+        currentPos.y = Mathf.Clamp(currentPos.y, minPlayerPosY, maxPlayerPosY);*/
+        transform.position = Vector3.MoveTowards(transform.position, SollPos, stepThisFrame);   // Bewegen zum Punkt 
     }
-        // TODO Schuss
         // TODO Schuss streuung
     protected override void Shoot(){
 
-        if (Mouse.current.leftButton.wasPressedThisFrame){
-            GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, Quaternion.identity);
-            Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());
+        if (Mouse.current.leftButton.wasPressedThisFrame){                                                              // wenn links klick bei der Maus erfolgt
+            GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, Quaternion.identity);                // wird ein Laser der in Laserspawner definiert ist erzeugt
+            Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());                           // Ignoriert die Collision des abfeuernden 
             //Destroy(laser);
             
             /*var LaserPos = newLaser.transform.position;
@@ -81,8 +82,8 @@ public class RaumSchiffPlayer : Raumschiff
 
             }*/
         }
-        else if (Mouse.current.rightButton.wasPressedThisFrame){
-            GameObject doubleLaser = Instantiate(Weapon[1].DoubleLaser, LaserSpawner.position, Quaternion.identity);
+        else if (Mouse.current.rightButton.wasPressedThisFrame){                                                        // siehe erstes if statement nur mit rechter Mausklick
+            GameObject doubleLaser = Instantiate(Weapon[1].DoubleLaser, LaserSpawner.position, Quaternion.identity);    // siehe oben nur mit einem dubleLaser
             Physics.IgnoreCollision(doubleLaser.GetComponent<Collider>(),GetComponent<Collider>());
             // Destroy(doubleLaser);
             

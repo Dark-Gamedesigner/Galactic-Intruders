@@ -154,6 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserMovement
   force: 30
-  hit: 0
   _rigidbody: {fileID: -2917563435024177987}
-  weapon: {fileID: 5365567129471980797}
+  LaserLifeTime: {fileID: 11400000, guid: 7db792c8e47c7a445b7d837960fe3220, type: 2}
+  _lifetime: 2

@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -9,30 +10,35 @@ public abstract class Raumschiff : MonoBehaviour
     public int shield;
     public int attack;
     
+    [SerializeField] private float fireRate;
+    
     public Plane Spielfeld = new Plane(Vector3.forward, Vector3.zero);
     
     protected float _nextEnemy;
     
     protected virtual void Movement(){ }
-    protected virtual void Shoot(){}
 
-    protected virtual void DemageToShip(){
-        //incomingDemage = null;
+    protected virtual void Shoot(){
+    
+    }
+    
+    // Schaden für die Schiffe
+    public virtual void DamageToShip(int amount){
+        
         if (shield == 0){
-            hull -= attack;
+            hull -= amount;
         }
         else{
-            shield -= attack;
+            shield -= amount;
             if (shield <= 0) shield = 0;
         }
-        Debug.Log(shield);
-        //Destroy(gameObject);
+        
     }
 
+    // Bei Collision soll Damage passieren
     private void OnCollisionEnter(Collision other){
         if (other.gameObject.layer != gameObject.layer){
-            
-            DemageToShip();
+            DamageToShip(attack);
         }
     }
 }

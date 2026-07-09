@@ -21,10 +21,10 @@ public class EnemySpawner : MonoBehaviour
 
     // Update is called once per frame
     void Update(){
-        _nextSpawnTime -= Time.deltaTime;
-        _bossSpawntime -= Time.time;
-        if (_nextSpawnTime <= 0 && spawnNumber <= 5){
-            Instantiate(_enemy, transform.position, Quaternion.identity);
+        _nextSpawnTime -= Time.deltaTime;                                           // Zeit bis zum nächsten Spawnen
+        //_bossSpawntime -= Time.time;                                              
+        if (_nextSpawnTime <= 0 && spawnNumber <= 2){                               // Nummer an Gegner die Spawnen innerhalb der Spawntime
+            Instantiate(_enemy, transform.position, Quaternion.identity);           // Erzeugt dann einen Gegner
             SetNextSpawnTime();
         }
 
