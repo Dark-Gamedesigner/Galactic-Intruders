@@ -106,6 +106,7 @@ MonoBehaviour:
   hull: 0
   shield: 0
   attack: 0
+  fireRate: 0
   Speed: 3
   smoothness: 0
   cameraController: {fileID: 3260220478682128022}

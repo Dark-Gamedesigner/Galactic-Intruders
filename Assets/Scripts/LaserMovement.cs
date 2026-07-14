@@ -7,9 +7,11 @@ public class LaserMovement : MonoBehaviour
 
     public Rigidbody _rigidbody;
 
-    public Lasers LaserLifeTime;
+    //public Lasers LaserLifeTime;
     [SerializeField] private float _lifetime;
-    
+    [SerializeField] private float _laserSpeed; 
+    public EnumRaumschiffTypes RaumschiffTypes{ get; set; }
+    public int attack;
    // public GameObject weapon;
 
     //public int currentDemage;
@@ -24,11 +26,20 @@ public class LaserMovement : MonoBehaviour
 
     private void Update(){
         LifeTimeLaser();
+        FindAndDamageShip();
             
     }
 
     private void OnCollisionEnter(Collision other){
-        if (other.gameObject.layer != gameObject.layer){
+        Raumschiff ship = other.gameObject.GetComponent<Raumschiff>();
+        if (ship == null) return;
+        if (RaumschiffTypes == EnumRaumschiffTypes.Spieler && ship is RaumschiffEnemy){
+            ship.DamageToShip(attack);
+            Destroy(gameObject);
+        }
+
+        if (RaumschiffTypes == EnumRaumschiffTypes.Gegner && ship is RaumSchiffPlayer){
+            ship.DamageToShip(attack);
             Destroy(gameObject);
         }
     }
@@ -39,6 +50,17 @@ public class LaserMovement : MonoBehaviour
         }
 
         _lifetime -= Time.deltaTime;
+    }
+    
+    private void FindAndDamageShip(){
+        float distanceThisFrame = _laserSpeed * Time.deltaTime;
+        bool hitSpacecraft = Physics.Raycast(transform.position, transform.up, out RaycastHit hit,
+            distanceThisFrame + Single.Epsilon, LayerMask.GetMask("Player"));
+        if (hitSpacecraft){
+            var RaumschiffPlayerComponent = hit.collider.GetComponent<RaumSchiffPlayer>();
+            RaumschiffPlayerComponent?.DamageToShip(attack);
+            Destroy(gameObject);
+        }
     }
     
 }

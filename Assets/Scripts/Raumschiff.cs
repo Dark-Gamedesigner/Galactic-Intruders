@@ -32,13 +32,13 @@ public abstract class Raumschiff : MonoBehaviour
             shield -= amount;
             if (shield <= 0) shield = 0;
         }
-        
+        Debug.Log(amount);
     }
 
     // Bei Collision soll Damage passieren
-    private void OnCollisionEnter(Collision other){
+    /*private void OnCollisionEnter(Collision other){
         if (other.gameObject.layer != gameObject.layer){
             DamageToShip(attack);
         }
-    }
+    }*/
 }

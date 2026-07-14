@@ -40,9 +40,11 @@ public class RaumSchiffPlayer : Raumschiff
         else if (Mouse.current.rightButton.wasPressedThisFrame){
             Shoot();
         }
-
         
-
+        if (hull <= 0){
+            Destroy(gameObject);
+        }
+        
         //transform.position = Vector3.SmoothDamp(transform.position, currentPos, ref currentVelocity, smoothness);
     }
     
@@ -70,6 +72,7 @@ public class RaumSchiffPlayer : Raumschiff
 
         if (Mouse.current.leftButton.wasPressedThisFrame){                                                              // wenn links klick bei der Maus erfolgt
             GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, Quaternion.identity);                // wird ein Laser der in Laserspawner definiert ist erzeugt
+            laser.GetComponent<LaserMovement>().RaumschiffTypes = EnumRaumschiffTypes.Spieler;
             Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());                           // Ignoriert die Collision des abfeuernden 
             //Destroy(laser);
             

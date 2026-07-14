@@ -170,7 +170,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 96
   m_CollisionDetection: 0
@@ -189,15 +189,16 @@ MonoBehaviour:
   hull: 100
   shield: 150
   attack: 15
+  fireRate: 3
   _speed: 2
   _rotationSpeed: 0
   _coolDown: 0
-  _changeDirectionCoolDown: 0
   _arrivalDistance: 0
   _laserSpeed: 0
-  _lifetime: 2
+  _laserCoolDown: 0
   _currentWaypointCount: 0
   LaserSpawner: {fileID: 3059070533038349296}
+  Range: 10
   wayPoints: []
   Weapon:
   - {fileID: 11400000, guid: 7db792c8e47c7a445b7d837960fe3220, type: 2}

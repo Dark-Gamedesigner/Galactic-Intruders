@@ -141,3 +141,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaserMovement
   force: 30
   _rigidbody: {fileID: -6371668965789319512}
+  LaserLifeTime: {fileID: 0}
+  _lifetime: 0

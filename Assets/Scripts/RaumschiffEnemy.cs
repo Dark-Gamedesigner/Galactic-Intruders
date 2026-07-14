@@ -15,7 +15,7 @@ public class RaumschiffEnemy: Raumschiff
     [SerializeField] private float _coolDown;
     //[SerializeField] private float _changeDirectionCoolDown;
     [SerializeField] private float _arrivalDistance;
-    [SerializeField] private float _laserSpeed;
+    
     [SerializeField] private float _laserCoolDown;
 
     
@@ -59,14 +59,18 @@ public class RaumschiffEnemy: Raumschiff
     private void FixedUpdate(){
         ToWayPointMovement();
         
-        FindAndDamageShip();
+        //FindAndDamageShip();
         _laserCoolDown -= Time.deltaTime;
         if (_laserCoolDown <= 0){
             var target = AquireTarget();
-            if (target){
-                transform.LookAt(target.transform.position);
-                Schuss(FindFirstObjectByType<RaumSchiffPlayer>());
+            if (target != null){
+                transform.LookAt(target.transform);
+                Schuss(target);
             }
+        }
+
+        if (hull <= 0){
+            Destroy(gameObject);
         }
     }
 
@@ -80,21 +84,11 @@ public class RaumschiffEnemy: Raumschiff
             }
         }
 
-        if (targetCandidate == null) return targetCandidate;
+        //if (targetCandidate == null) return targetCandidate;
         return targetCandidate;
     }
 
-    private void FindAndDamageShip(){
-        float distanceThisFrame = _laserSpeed * Time.deltaTime;
-        bool hitSpacecraft = Physics.Raycast(transform.position, transform.forward, out RaycastHit hit,
-            distanceThisFrame + Single.Epsilon, LayerMask.GetMask("Player"));
-        if (hitSpacecraft){
-            var RaumschiffPlayerComponent = hit.collider.GetComponent<RaumSchiffPlayer>();
-            RaumschiffPlayerComponent?.DamageToShip(attack);
-            Destroy(gameObject);
-        }
-        transform.Translate(0, 0, distanceThisFrame);
-    }
+    
 
     private void ToWayPointMovement(){
         Vector3 targetPos = wayPoints[_currentWaypointCount].position;
@@ -107,13 +101,14 @@ public class RaumschiffEnemy: Raumschiff
     private void SetRandomWayPoint(){
         _currentWaypointCount = Random.Range(0, wayPoints.Count);
     }
-
-    protected void Schuss(RaumSchiffPlayer target){
-        GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, LaserSpawner.rotation); 
+protected void Schuss(RaumSchiffPlayer target){
+        GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, LaserSpawner.rotation);
+        laser.GetComponent<LaserMovement>().RaumschiffTypes = EnumRaumschiffTypes.Gegner;
         Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>()); 
-        laser.transform.LookAt(target.transform.position);
+        laser.transform.LookAt(target.transform);
         _laserCoolDown = 1 / Mathf.Max(Weapon[0].fireRateLaser, 0.002f);
     }
+    
     
     /*private void FixedUpdate(){
        UpdateTargetDirection();
