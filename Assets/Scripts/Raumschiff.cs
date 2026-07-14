@@ -41,4 +41,5 @@ public abstract class Raumschiff : MonoBehaviour
             DamageToShip(attack);
         }
     }*/
+    
 }

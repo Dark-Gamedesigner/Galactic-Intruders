@@ -23,14 +23,15 @@ public class EnemySpawner : MonoBehaviour
     void Update(){
         _nextSpawnTime -= Time.deltaTime;                                           // Zeit bis zum nächsten Spawnen
         //_bossSpawntime -= Time.time;                                              
-        if (_nextSpawnTime <= 0 && spawnNumber <= 2){                               // Nummer an Gegner die Spawnen innerhalb der Spawntime
+        if (_nextSpawnTime <= 0 ){                               // Nummer an Gegner die Spawnen innerhalb der Spawntime
             Instantiate(_enemy, transform.position, Quaternion.identity);           // Erzeugt dann einen Gegner
             SetNextSpawnTime();
         }
+        
 
-        /*if (_bossSpawntime <= 0){
-            Instantiate(_bossEnemy, transform.position, Quaternion.identity);
-        }*/
+        
+            //Instantiate(_bossEnemy, transform.position, Quaternion.identity);
+        
     }
 
     private void SetNextSpawnTime(){
@@ -39,7 +40,7 @@ public class EnemySpawner : MonoBehaviour
     
     // TODO Zeitstempel wann spiel gestartet ist
     
-    /*private void BossSpawnTime(){
-        _bossSpawntime 
-    }*/
+    public void BossSpawnTime(){
+         
+    }
 }

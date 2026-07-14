@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework.Internal.Filters;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -26,12 +28,12 @@ public class RaumschiffEnemy: Raumschiff
     //private RaumschiffAwarness _raumschiffAwarness;
     
     private Rigidbody _rigidbody;
-    
+    [SerializeField] private int trackDestroyed;
     [SerializeField] private Transform LaserSpawner;
 
     [SerializeField]private float Range;
     //public LayerMask Enemy;
-
+    
     //[SerializeField] private List<Transform> waypoints;
     [SerializeField] private List<Transform> wayPoints;
     public List<Lasers> Weapon;
@@ -60,7 +62,7 @@ public class RaumschiffEnemy: Raumschiff
         ToWayPointMovement();
         
         //FindAndDamageShip();
-        _laserCoolDown -= Time.deltaTime;
+        _laserCoolDown -= Time.fixedDeltaTime;
         if (_laserCoolDown <= 0){
             var target = AquireTarget();
             if (target != null){
@@ -71,7 +73,10 @@ public class RaumschiffEnemy: Raumschiff
 
         if (hull <= 0){
             Destroy(gameObject);
+            EnemyDestroyed.TrackGegnerDestroyed.Invoke();
+            Debug.Log(EnemyDestroyed.TrackGegnerDestroyed);
         }
+        
     }
 
     private RaumSchiffPlayer AquireTarget(){
@@ -101,10 +106,14 @@ public class RaumschiffEnemy: Raumschiff
     private void SetRandomWayPoint(){
         _currentWaypointCount = Random.Range(0, wayPoints.Count);
     }
-protected void Schuss(RaumSchiffPlayer target){
+    protected void Schuss(RaumSchiffPlayer target){
+        //Vector3 directionPlayer = target.transform.position - LaserSpawner.position;
+        //Quaternion rotationPlayer = Quaternion.LookRotation(directionPlayer);
         GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, LaserSpawner.rotation);
-        laser.GetComponent<LaserMovement>().RaumschiffTypes = EnumRaumschiffTypes.Gegner;
-        Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>()); 
+        Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());
+        Vector3 directionToPlayer = (target.transform.position - LaserSpawner.position).normalized;
+        laser.GetComponent<LaserMovement>().LaserSetUp(directionToPlayer, EnumRaumschiffTypes.Gegner);
+         
         laser.transform.LookAt(target.transform);
         _laserCoolDown = 1 / Mathf.Max(Weapon[0].fireRateLaser, 0.002f);
     }

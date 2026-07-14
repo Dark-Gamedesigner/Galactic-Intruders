@@ -12,6 +12,8 @@ public class LaserMovement : MonoBehaviour
     [SerializeField] private float _laserSpeed; 
     public EnumRaumschiffTypes RaumschiffTypes{ get; set; }
     public int attack;
+
+    private LayerMask _targetRaumschiff;
    // public GameObject weapon;
 
     //public int currentDemage;
@@ -21,13 +23,32 @@ public class LaserMovement : MonoBehaviour
        // weapon = GameObject.FindGameObjectWithTag("Player");
        
        // Bewegung nach oben
-        _rigidbody.linearVelocity = transform.up * force;
+        
     }
 
     private void Update(){
         LifeTimeLaser();
         FindAndDamageShip();
             
+    }
+
+    public void LaserSetUp(Vector3 direction, EnumRaumschiffTypes types){
+        RaumschiffTypes = types;
+        direction.z = 0;
+        direction.Normalize();
+        
+        // Rotation für 2D Berechnung
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Deg2Rad;
+        transform.rotation = Quaternion.Euler(0, 0, angle - 90f);
+        
+        _rigidbody.linearVelocity = transform.up * force;
+        if (RaumschiffTypes == EnumRaumschiffTypes.Gegner){
+            _targetRaumschiff = LayerMask.GetMask("Player");
+        }
+        else if (RaumschiffTypes == EnumRaumschiffTypes.Spieler){
+            _targetRaumschiff = LayerMask.GetMask("Enemy");
+        }
+        transform.up = direction;
     }
 
     private void OnCollisionEnter(Collision other){
