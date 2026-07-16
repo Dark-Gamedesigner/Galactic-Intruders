@@ -107,8 +107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364f3a534caf42041bd62a7960888ed8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaumSchiffPlayer
-  hull: 0
-  shield: 0
+  hull: 250
+  shield: 150
   attack: 0
   fireRate: 0
   Speed: 3

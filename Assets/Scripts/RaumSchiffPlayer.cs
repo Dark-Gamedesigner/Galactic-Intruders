@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,6 +7,7 @@ using UnityEngine.UIElements;
 public class RaumSchiffPlayer : Raumschiff
 {
     //public Lasers lasers;
+    private RaumSchiffPlayer Player;
     [SerializeField] private float Speed;
     [SerializeField] private float smoothness;
     [Header("Camera Bounds")]
@@ -28,7 +30,11 @@ public class RaumSchiffPlayer : Raumschiff
     //public bool hit = false;
     //public LayerMask Player;
     //private float _shoot;
-    
+
+    private void Start(){
+        //
+    }
+
     private void Update(){
         //_shoot -= Time.deltaTime;
         Movement();
@@ -71,11 +77,18 @@ public class RaumSchiffPlayer : Raumschiff
     protected override void Shoot(){
 
         if (Mouse.current.leftButton.wasPressedThisFrame){                                                              // wenn links klick bei der Maus erfolgt
-            GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, Quaternion.identity);                // wird ein Laser der in Laserspawner definiert ist erzeugt
-            laser.GetComponent<LaserMovement>().LaserSetUp(transform.up, EnumRaumschiffTypes.Spieler);
-            Physics.IgnoreCollision(laser.GetComponent<Collider>(),GetComponent<Collider>());                           // Ignoriert die Collision des abfeuernden 
+            if (Weapon == null || Weapon.Count == 0 || LaserSpawner == null)return;
+            GameObject laser = Instantiate(Weapon[0].Laser, LaserSpawner.position, LaserSpawner.rotation);              // wird ein Laser der in Laserspawner definiert ist erzeugt
+            Collider colliderPlayer = GetComponent<Collider>();
+            Collider colliderLaser = GetComponent<Collider>();
+            if (colliderPlayer != null && colliderLaser != null){
+                Physics.IgnoreCollision(colliderPlayer, colliderLaser);                                                 // Ignoriert die Collision des abfeuernden 
+            }
+
+            laser.GetComponent<Rigidbody>().AddForce(transform.up *100, ForceMode.Impulse);
+
             //Destroy(laser);
-            
+
             /*var LaserPos = newLaser.transform.position;
             LaserPos.y = newLaser.transform.position.y;
             newLaser.transform.position = LaserPos;
@@ -86,7 +99,7 @@ public class RaumSchiffPlayer : Raumschiff
             }*/
         }
         else if (Mouse.current.rightButton.wasPressedThisFrame){                                                        // siehe erstes if statement nur mit rechter Mausklick
-            GameObject doubleLaser = Instantiate(Weapon[1].DoubleLaser, LaserSpawner.position, Quaternion.identity);    // siehe oben nur mit einem dubleLaser
+            GameObject doubleLaser = Instantiate(Weapon[1].DoubleLaser, LaserSpawner.position, LaserSpawner.rotation);    // siehe oben nur mit einem dubleLaser
             Physics.IgnoreCollision(doubleLaser.GetComponent<Collider>(),GetComponent<Collider>());
             // Destroy(doubleLaser);
             
@@ -95,9 +108,5 @@ public class RaumSchiffPlayer : Raumschiff
             DoubleLaserPos.y = newDoubleLaser.transform.position.y;
             newDoubleLaser.transform.position = DoubleLaserPos;*/
         }
-    }
-    
-    void DeleteLaser(){
-        Destroy(gameObject);
     }
 }

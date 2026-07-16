@@ -10,7 +10,7 @@ public abstract class Raumschiff : MonoBehaviour
     public int shield;
     public int attack;
     
-    [SerializeField] private float fireRate;
+    [SerializeField] protected float fireRate;
     
     public Plane Spielfeld = new Plane(Vector3.forward, Vector3.zero);
     
