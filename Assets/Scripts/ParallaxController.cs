@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class ParallaxController : MonoBehaviour
 {
+    
+    // Script für einen beweglichen Bildschirm (Funktioniert, aber keine gute Lösung für 3-5 Minuten Spiel, unausgereift)
+    
+    
     [SerializeField]
     private Transform[] backgrounds;                        //Array of Background Layers
     private Transform cam;                                  // Position der Kamera

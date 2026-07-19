@@ -8,7 +8,8 @@ public class Spielfeld : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameObject.Instantiate(Player, transform.position, transform.rotation);
+        // Erzeugen des Spielers beim Start
+        Instantiate(Player, transform.position, transform.rotation);
     }
 
     // Update is called once per frame

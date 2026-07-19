@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class RaumschiffAwarness : MonoBehaviour
 {
+    
+    // Ursprüngliche Idee wie der Player getrackt werden sollte 
+    
+    
     public bool AwareOfThePlayer{ get; private set; }
     public Vector3 DirectionToPlayer{ get; private set; }
 
