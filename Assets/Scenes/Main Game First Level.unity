@@ -149,7 +149,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   _enemy: {fileID: 5338375910604866484, guid: 27b7583381afcac4fbfb56e2d9741865, type: 3}
-  _bossEnemy: {fileID: 0}
   wayPoints:
   - {fileID: 676420372}
   - {fileID: 305174634}
@@ -160,7 +159,7 @@ MonoBehaviour:
   - {fileID: 626267392}
   - {fileID: 1886657837}
   minSpawnTime: 1
-  maxSpawnTime: 2
+  maxSpawnTime: 7
 --- !u!4 &83112385
 Transform:
   m_ObjectHideFlags: 0
@@ -6215,7 +6214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c192bb296fd86b54aaa446f2a8559457, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  enemyDestroyed: 2
+  BossEnemy: {fileID: 657672283956069175, guid: 37c7718f7ef8db64ebced4601258ff3e, type: 3}
 --- !u!4 &1826706280
 Transform:
   m_ObjectHideFlags: 0
@@ -6225,7 +6224,7 @@ Transform:
   m_GameObject: {fileID: 1826706278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -40.91449, y: -69.49999, z: 74.64684}
+  m_LocalPosition: {x: 0, y: 20, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

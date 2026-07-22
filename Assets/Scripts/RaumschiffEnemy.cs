@@ -108,7 +108,7 @@ public class RaumschiffEnemy: Raumschiff
         if (colliderEnemy != null && colliderLaser != null){
             Physics.IgnoreCollision(colliderEnemy, colliderLaser);                                                      // ...Ignoriert die Collision des abfeuernden 
         }
-        laser.GetComponent<Rigidbody>().AddForce(laser.transform.up * 100,ForceMode.Impulse);                           // Hiermit wird das Projektil mit AddForce in die Richtung gefeuert
+        laser.GetComponent<Rigidbody>().AddForce(laser.transform.up * 50,ForceMode.Impulse);                           // Hiermit wird das Projektil mit AddForce in die Richtung gefeuert
         
         _coolDown = 1 / Mathf.Max(fireRate, 0.002f);                                                                    // Cooldown-Berechnung des Lasers
     }

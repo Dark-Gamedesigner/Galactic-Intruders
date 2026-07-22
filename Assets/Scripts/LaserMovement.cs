@@ -1,5 +1,7 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.LowLevelPhysics2D;
 
 public class LaserMovement : MonoBehaviour
 {
@@ -19,7 +21,7 @@ public class LaserMovement : MonoBehaviour
 
     
     // Diese Funktion prüft ob eine Kollision mit einem Gegner oder Player geschieht und dann Schaden verursacht wird
-    private void OnCollisionEnter(Collision other){
+    private void OnTriggerEnter(Collider other){
         Raumschiff ship = other.gameObject.GetComponent<Raumschiff>();
         if (ship == null) return;
         if (RaumschiffTypes == EnumRaumschiffTypes.Spieler && ship is RaumschiffEnemy){
